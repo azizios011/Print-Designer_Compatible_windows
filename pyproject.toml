@@ -11,7 +11,7 @@ dependencies = [
     "PyQRCode~=1.2.1",
     "pymupdf~=1.28.2",
     "pypng~=0.20220715.0",
-    "python-barcode~=0.15.1",
+    "python-barcode>=0.15.1,<0.17",
     "websockets",
     "distro",
 ]
@@ -19,6 +19,15 @@ dependencies = [
 [build-system]
 requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
+
+[tool.bench]
+validation-ignore = [
+    "print_designer/tunisian_univer_engine/template_system/reference/grand_livre/validate.py",
+    "print_designer/tunisian_univer_engine/template_system/reference/vente_facture/*",
+]
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<18.0.0"
 
 [tool.black]
 line-length = 99
